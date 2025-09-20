@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>For Pranat 💕</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Comic Sans MS', cursive, sans-serif;
+      background: linear-gradient(135deg, #ffccd9, #ffe6f0);
+      overflow: hidden;
+      text-align: center;
+      transition: background 1s;
+    }
+
+    .screen {
+      display: none;
+      height: 100vh;
+      width: 100%;
+      padding: 20px;
+      box-sizing: border-box;
+      color: #fff;
+      position: relative;
+      overflow-y: auto;  /* makes sure button never hides */
+      scroll-behavior: smooth;
+    }
+
+    .active {
+      display: block;
+      animation: fadeIn 1s ease-in-out;
+    }
+
+    h1 {
+      font-size: 3em;
+      margin-top: 40px;
+      text-shadow: 2px 2px 10px #ff69b4;
+    }
+
+    .big-text {
+      font-size: 4em;
+      color: #ff0066;
+    }
+
+    .message {
+      font-size: 1.5em;
+      margin: 20px auto;
+      max-width: 700px;
+      line-height: 1.5;
+      color: #fff0f5;
+    }
+
+    input[type="text"] {
+      padding: 12px 20px;
+      border-radius: 25px;
+      border: none;
+      outline: none;
+      font-size: 1em;
+      text-align: center;
+      box-shadow: 0 0 15px rgba(255, 105, 180, 0.5);
+      margin-top: 20px;
+    }
+
+    button {
+      padding: 15px 40px;
+      font-size: 1.3em;
+      border: none;
+      border-radius: 30px;
+      background: linear-gradient(45deg, #ff69b4, #ff1493);
+      color: white;
+      cursor: pointer;
+      margin: 20px auto;
+      display: block;
+      box-shadow: 0 0 15px rgba(255, 105, 180, 0.6);
+      transition: transform 0.2s, background 0.3s;
+    }
+
+    button:hover {
+      transform: scale(1.1);
+      background: linear-gradient(45deg, #ff1493, #ff69b4);
+    }
+
+    .love-photo {
+      margin-top: 10px;
+      max-width: 80%;
+      height: auto;
+      border-radius: 25px;
+      box-shadow: 0 0 25px rgba(255, 105, 180, 0.7);
+    }
+
+    /* Floating hearts */
+    .heart {
+      position: fixed;
+      bottom: -20px;
+      color: #ff1493;
+      font-size: 24px;
+      animation: floatUp 6s linear infinite;
+      pointer-events: none;
+    }
+
+    @keyframes floatUp {
+      0% { transform: translateY(0) scale(1); opacity: 1; }
+      100% { transform: translateY(-120vh) scale(1.5); opacity: 0; }
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Screen 1 -->
+  <div class="screen active" id="screen1">
+    <h1>✨ Welcome ✨</h1>
+    <p class="message">Enter your name to unlock something special 💌</p>
+    <input type="text" id="nameInput" placeholder="Your name here 💕">
+    <br>
+    <button onclick="checkName()">Enter</button>
+  </div>
+
+  <!-- Screen 2 -->
+  <div class="screen" id="screen2">
+    <h1>Oh... it seems you are the love of my life ❤️</h1>
+    <button onclick="showScreen(3)">Next ➡️</button>
+  </div>
+
+  <!-- Screen 3 -->
+  <div class="screen" id="screen3">
+    <h1 class="big-text">SORRY 💔</h1>
+    <p class="message">Sometimes words aren’t enough... but you are my everything 💋</p>
+    <button onclick="showScreen(4)">Next ➡️</button>
+    <img src="ok.jpg" alt="Us" class="love-photo">
+  </div>
+
+  <!-- Screen 4 -->
+  <div class="screen" id="screen4">
+    <h1>I Love Youuuu 😘❤️</h1>
+    <p class="message">Forever and always, you’re my whole world 🌎💞</p>
+    <button onclick="showScreen(5)">Next ➡️</button>
+    <img src="ok.jpg" alt="Us Together" class="love-photo">
+  </div>
+
+  <!-- Screen 5 -->
+  <div class="screen" id="screen5">
+    <h1>💍 Will You Be Mine Forever? 💍</h1>
+    <p class="message">From today till always, my heart belongs only to you 💖💖💖</p>
+    <h2>💋💋💋💋💋</h2>
+  </div>
+
+  <script>
+    function showScreen(num) {
+      document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+      document.getElementById('screen' + num).classList.add('active');
+    }
+
+    function checkName() {
+      let name = document.getElementById('nameInput').value.trim().toLowerCase();
+      if (name === "pranat") {
+        showScreen(2);
+      } else {
+        alert("Oops, only Pranat can unlock this 💕");
+      }
+    }
+
+    // Floating hearts background
+    function createHeart() {
+      const heart = document.createElement("div");
+      heart.className = "heart";
+      heart.innerText = Math.random() > 0.5 ? "💖" : "💔";
+      heart.style.left = Math.random() * 100 + "vw";
+      heart.style.animationDuration = (3 + Math.random() * 3) + "s";
+      document.body.appendChild(heart);
+      setTimeout(() => heart.remove(), 6000);
+    }
+    setInterval(createHeart, 400);
+  </script>
+</body>
+</html>
